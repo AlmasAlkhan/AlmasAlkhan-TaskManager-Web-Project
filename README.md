@@ -1,207 +1,263 @@
-# TaskManager
+# TaskManager - Full-Stack Web Application
 
-## Project Description
+A modern task management web application built with Node.js, Express.js, and MongoDB. This application provides a complete CRUD (Create, Read, Update, Delete) interface for managing tasks through a web interface.
 
-TaskManager is a simple and intuitive web application designed to help users organize, track, and manage their daily tasks efficiently. This application provides a clean and user-friendly interface for creating, editing, and managing tasks with features such as due dates, priorities, and task categorization. Built with Node.js and Express.js, TaskManager aims to help users stay productive and never miss an important deadline.
+## Features
 
-## Team Members
+- ✅ **Full CRUD Operations**: Create, read, update, and delete tasks through a web interface
+- 🎨 **Modern UI**: Clean and intuitive user interface
+- 📊 **Task Management**: Track tasks with title, description, and status
+- 🔄 **Real-time Updates**: Dynamic data loading from MongoDB
+- 🚀 **Production Ready**: Configured for deployment to hosting platforms
 
-- **Turar Nurbauli** - Group SE2425
-- **Alkhan Almas** - Group SE2425
+## Tech Stack
 
-*Please update this section with your actual team member names and group numbers before submission.*
-
-## Topic Explanation
-
-Task management is a fundamental productivity tool that helps individuals and teams organize their work effectively. This application will allow users to:
-
-- Create and manage personal task lists
-- Set priorities and due dates for tasks
-- Organize tasks by categories or projects
-- Track task completion status
-- Search and filter tasks for easy access
-
-The application will evolve from a simple static landing page to a full-featured task management system with database integration, user authentication, and advanced features.
-
-## Installation Instructions
-
-1. Ensure you have Node.js installed on your system (version 14 or higher recommended).
-
-2. Clone or download this project to your local machine.
-
-3. Open a terminal/command prompt in the project directory.
-
-4. Install dependencies:
-   ```bash
-   npm install
-   ```
-
-5. Start the server:
-   ```bash
-   node server.js
-   ```
-
-6. Open your web browser and navigate to:
-   ```
-   http://localhost:3000
-   ```
-
-7. Test the routes:
-   - Home: http://localhost:3000/
-   - About: http://localhost:3000/about
-   - Contact: http://localhost:3000/contact
-   - Search: http://localhost:3000/search?q=task
-   - Item: http://localhost:3000/item/123
-   - API Info: http://localhost:3000/api/info
-   - Test 404: http://localhost:3000/unknown-page
-   
-   **Note:** Check the server console to see the logger middleware in action - it logs every request!
+- **Backend**: Node.js, Express.js
+- **Database**: MongoDB
+- **Frontend**: HTML5, CSS3, JavaScript (Vanilla JS)
+- **API**: RESTful API endpoints
 
 ## Project Structure
 
 ```
-project-root/
-├── public/
-│   └── style.css          # CSS styling for the application
-├── views/
-│   ├── index.html         # Landing page (Home)
-│   ├── about.html         # About page
-│   ├── contact.html       # Contact form page
-│   ├── search.html        # Search results page
-│   ├── item.html          # Item details page
-│   └── 404.html           # 404 error page
-├── server.js              # Main Express server file
-├── package.json           # Node.js dependencies and project metadata
-├── messages.json          # JSON file storing contact form submissions (auto-created)
-└── README.md              # Project documentation
+.
+├── server.js              # Main server file
+├── package.json           # Dependencies and scripts
+├── .env                   # Environment variables (not in git)
+├── .gitignore            # Git ignore rules
+├── public/               # Static files
+│   ├── style.css        # Stylesheet
+│   └── app.js           # Frontend JavaScript
+└── views/               # HTML templates
+    ├── index.html       # Main task management interface
+    ├── about.html       # About page
+    ├── contact.html     # Contact form
+    ├── tasks.html       # Task creation form
+    ├── tasks-list.html  # Tasks list view
+    └── 404.html         # 404 error page
 ```
 
-## Development Roadmap
+## Prerequisites
 
-### Week 1 - Project Setup & Landing Page ✅
-- Express.js server setup
-- Basic project structure
-- Landing page with project information
-- Basic CSS styling
+- Node.js (v14 or higher)
+- MongoDB (local or cloud instance like MongoDB Atlas)
+- npm or yarn
 
-### Week 2-3 - Routing and Forms ✅
-- Implement GET routes: /, /about, /contact
-- Create contact form with name, email, and message fields
-- Implement POST route for form submission
-- Add client-side form validation
-- Save form submissions to JSON file (bonus feature)
-- Create 404 error page
-- Consistent navigation across all pages
+## Local Setup
 
-### Week 3-4 - Server-side Request Handling ✅
-- Custom logger middleware (logs HTTP method + URL)
-- Query parameters: /search?q=...
-- Route parameters: /item/:id
-- JSON API endpoint: /api/info
-- Server-side validation (returns 400 for missing parameters)
-- Enhanced error handling
+### 1. Clone the Repository
 
-### Week 3 - Database Integration
-- Set up database (MongoDB or PostgreSQL)
-- Connect application to database
-- Store and retrieve tasks from database
-- Implement data persistence
+```bash
+git clone <repository-url>
+cd task-manager-app
+```
 
-### Week 4 - CRUD Operations
-- Complete Create, Read, Update, Delete operations for tasks
-- Enhanced user interface
-- Task editing functionality
-- Task deletion with confirmation
+### 2. Install Dependencies
 
-### Week 5 - Advanced Features & Polish
-- Task filtering and search
-- Priority and category management
-- User authentication (optional)
-- Final UI/UX improvements
-- Testing and bug fixes
+```bash
+npm install
+```
 
-## Routes
+### 3. Configure Environment Variables
 
-### Basic Routes
-- **GET /** - Home page (landing page with project overview)
-- **GET /about** - About page (team information and project details)
-- **GET /contact** - Contact page (displays contact form)
-- **POST /contact** - Handles form submissions from the contact page
-- **404** - Error page for unknown routes
+Create a `.env` file in the root directory:
 
-### Assignment 2 Part 1 Routes
-- **GET /search?q=...** - Search page with query parameter
-  - Query parameter: `q` (required)
-  - Example: `/search?q=task`
-  - Returns 400 if query parameter is missing
-  
-- **GET /item/:id** - Item details page with route parameter
-  - Route parameter: `id` (required)
-  - Example: `/item/123` or `/item/task-001`
-  - Returns 400 if route parameter is missing
-  
-- **GET /api/info** - API endpoint returning project information in JSON format
-  - Returns JSON object with project details, team info, routes, and technologies
+```env
+PORT=3000
+MONGO_URI=mongodb://localhost:27017
+```
 
-## Form Features
+**For MongoDB Atlas (Cloud):**
+```env
+PORT=3000
+MONGO_URI=mongodb+srv://username:password@cluster.mongodb.net/taskmanager?retryWrites=true&w=majority
+```
 
-The contact form includes:
-- **Name field** - Required, minimum 2 characters
-- **Email field** - Required, email format validation
-- **Message field** - Required, minimum 10 characters, maximum 1000 characters
-- **Client-side validation** - Real-time validation before form submission
-- **Server-side processing** - Form data is logged and saved to `messages.json`
-- **Success response** - User-friendly confirmation page after submission
+### 4. Start MongoDB
 
-## Technologies Used
+**Local MongoDB:**
+Make sure MongoDB is running on your local machine:
+```bash
+# macOS (if installed via Homebrew)
+brew services start mongodb-community
 
-- **Node.js** - JavaScript runtime environment
-- **Express.js** - Web application framework
-- **HTML5** - Markup language for structure
-- **CSS3** - Styling and layout
-- **JavaScript** - Client-side form validation
-- **File System (fs)** - For saving form data to JSON file
+# Linux
+sudo systemctl start mongod
 
-## Features
+# Windows
+net start MongoDB
+```
 
-### Middleware
-- **express.static()** - Serves static files from public directory
-- **express.urlencoded()** - Parses form data from POST requests
-- **Custom Logger** - Logs HTTP method and URL for every request
+**Or use MongoDB Atlas** (cloud-hosted MongoDB - recommended for production)
 
-### Request Handling
-- **Query Parameters** - `/search?q=term` demonstrates `req.query`
-- **Route Parameters** - `/item/:id` demonstrates `req.params`
-- **Server-side Validation** - Returns HTTP 400 for missing required parameters
-- **JSON API Endpoint** - `/api/info` returns structured JSON data
+### 5. Run the Application
 
-### Error Handling
-- Custom 400 error pages for validation failures
-- 404 page for unknown routes
-- Proper HTTP status codes
+```bash
+npm start
+```
 
-## Bonus Features Implemented
+The server will start on `http://localhost:3000` (or the port specified in your `.env` file).
 
-✅ **Client-side form validation** - Real-time validation with error messages
-✅ **JSON file storage** - Form submissions are saved to `messages.json` file
-✅ **Character counter** - Shows character count for message field
-✅ **Error styling** - Visual feedback for invalid form fields
-✅ **Responsive design** - Works on mobile and desktop devices
+## API Endpoints
 
-## Future Enhancements
+### Tasks API
 
-- User authentication and personal accounts
-- Task reminders and notifications
-- Team collaboration features
-- Mobile responsive design improvements
-- Dark mode theme
-- Task statistics and analytics
-- Export/import functionality
-- Email notifications for form submissions
-- Database integration for storing form data
+- `GET /api/tasks` - Get all tasks
+  - Query parameters:
+    - `status` - Filter by status (pending, in-progress, completed)
+    - `title` - Search by title (case-insensitive)
+    - `sort` - Sort field (default: _id)
+    - `order` - Sort order (asc/desc, default: asc)
+    - `fields` - Comma-separated list of fields to return
+
+- `GET /api/tasks/:id` - Get a single task by ID
+
+- `POST /api/tasks` - Create a new task
+  - Body: `{ "title": "string", "description": "string", "status": "pending|in-progress|completed" }`
+
+- `PUT /api/tasks/:id` - Update an existing task
+  - Body: `{ "title": "string", "description": "string", "status": "string" }`
+
+- `DELETE /api/tasks/:id` - Delete a task
+
+### Other Routes
+
+- `GET /` - Main task management interface
+- `GET /about` - About page
+- `GET /contact` - Contact form
+- `GET /tasks` - Task creation form
+- `GET /tasks/list` - Tasks list view
+- `GET /api/info` - Project information (JSON)
+
+## Deployment
+
+## Deployed URL
+
+Public URL (required for defense): **PUT YOUR URL HERE**
+
+Example: `https://your-app-name.onrender.com`
+
+### Environment Variables for Production
+
+When deploying to a hosting platform (Heroku, Railway, Render, etc.), set the following environment variables:
+
+1. **PORT**: Usually set automatically by the hosting platform
+2. **MONGO_URI**: Your MongoDB connection string (MongoDB Atlas recommended)
+
+### Deployment Platforms
+
+#### Heroku
+
+1. Install Heroku CLI
+2. Login: `heroku login`
+3. Create app: `heroku create your-app-name`
+4. Set environment variables:
+   ```bash
+   heroku config:set MONGO_URI=your_mongodb_connection_string
+   ```
+5. Deploy: `git push heroku main`
+
+#### Railway
+
+1. Connect your GitHub repository
+2. Add environment variables in Railway dashboard:
+   - `MONGO_URI`: Your MongoDB connection string
+3. Railway automatically detects Node.js and deploys
+
+#### Render
+
+1. Create a new Web Service
+2. Connect your GitHub repository
+3. Set environment variables:
+   - `MONGO_URI`: Your MongoDB connection string
+4. Deploy
+
+### Important Notes for Deployment
+
+- ✅ Never commit `.env` file to Git (already in `.gitignore`)
+- ✅ Use MongoDB Atlas for production database
+- ✅ Set `MONGO_URI` in hosting platform's environment variables
+- ✅ The application uses `process.env.PORT` for the server port
+- ✅ Ensure your MongoDB Atlas IP whitelist includes `0.0.0.0/0` (or your hosting platform's IP)
+
+## Local vs Production (what to explain on defense)
+
+- **Environment variables**
+  - **Local**: values live in `.env` (loaded by `dotenv`)
+  - **Production**: values are set in hosting platform dashboard (no `.env` file)
+- **PORT**
+  - **Local**: usually `3000`
+  - **Production**: platform provides `process.env.PORT` automatically
+- **MongoDB**
+  - **Local**: can be `mongodb://localhost:27017`
+  - **Production**: should be MongoDB Atlas with `MONGO_URI`
+- **Stability**
+  - Server starts **only after** MongoDB connects (prevents random 500 errors on cold start)
+
+## Usage
+
+### Creating a Task
+
+1. Navigate to the home page (`/`)
+2. Fill in the task form:
+   - **Title** (required): Task title
+   - **Description** (required): Task description
+   - **Status**: Choose from Pending, In Progress, or Completed
+3. Click "Create Task"
+
+### Updating a Task
+
+1. Find the task in the table
+2. Click the "Edit" button
+3. Modify the task details in the form
+4. Click "Update Task"
+
+### Deleting a Task
+
+1. Find the task in the table
+2. Click the "Delete" button
+3. Confirm the deletion
+
+## Database Schema
+
+### Tasks Collection
+
+```javascript
+{
+  _id: ObjectId,
+  title: String (required),
+  description: String (required),
+  status: String (pending|in-progress|completed),
+  created_at: Date
+}
+```
+
+## Development
+
+### Running in Development Mode
+
+```bash
+npm start
+```
+
+### Project Dependencies
+
+- `express`: Web framework
+- `mongodb`: MongoDB driver
+
+## Team
+
+- **Turar Nurbauli** - Group SE2425 - Developer & Project Manager
+- **Alkhan Almas** - Group SE2425 - Developer & UI/UX Designer
 
 ## License
 
-This project is created for educational purposes as part of the Web Development course.
+ISC
 
+## Support
 
+For issues or questions, please contact the development team or create an issue in the repository.
+
+---
+
+**Last Updated**: January 2026
