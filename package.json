@@ -6,12 +6,17 @@
   "scripts": {
     "start": "node server.js"
   },
-  "keywords": ["task", "manager", "productivity"],
+  "keywords": [
+    "task",
+    "manager",
+    "productivity"
+  ],
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "express": "^4.18.2"
+    "dotenv": "^16.6.1",
+    "express": "^4.18.2",
+    "mongodb": "^7.0.0",
+    "sqlite3": "^5.1.7"
   }
 }
-
-
